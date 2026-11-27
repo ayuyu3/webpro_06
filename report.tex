@@ -1,0 +1,525 @@
+\documentclass[uplatex,dvipdfmx,paper=a4,fontsize=11pt]{jlreq}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{graphicx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Webプログラミング レポート\\基本的なデータ表示のWebアプリ開発 仕様書}
+\author{26G1004　鮎澤 璃斗}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section*{はじめに}
+\addcontentsline{toc}{section}{はじめに}
+本仕様書は，一覧表示をベースとした次の3つのWebアプリケーションの仕様をまとめたものである．
+\begin{itemize}
+  \item 丸亀製麺商品管理メニュー（丸亀製麺のうどん・天ぷら・おむすびなどの商品）
+  \item スタバ商品管理メニュー（スターバックスのドリンク・フード）
+  \item サーティーワン商品管理メニュー（サーティワンアイスクリームのフレーバー）
+\end{itemize}
+3つのシステムは，いずれもデータの一覧表示・詳細表示・追加・変更・削除（CRUD）を，
+統一したリソース名とページ遷移で提供する．データはサーバプログラム内の変数に記録する．
+
+ソースコードは次のGitHubリポジトリに置いている．
+\begin{center}
+\url{https://github.com/ayuyu3/webpro_06}
+\end{center}
+
+本仕様書は次の3部で構成する．
+\begin{itemize}
+  \item 第1部 利用者向け：代表として丸亀製麺商品管理メニューの使い方を説明する．他の2システムも操作は同じである
+  \item 第2部 管理者向け：管理者から見ると1つのシステムであるため，3システム共通で1つにまとめる
+  \item 第3部 開発者向け：システムごとに1つずつ，計3つ記載する
+\end{itemize}
+
+%=====================================================================
+\part{利用者向け}
+
+\section{丸亀製麺商品管理メニューの使い方}
+本章では，代表として丸亀製麺商品管理メニューの使い方を説明する．
+スタバ商品管理メニュー，サーティーワン商品管理メニューも，同じ操作で利用できる．
+
+\subsection{できること}
+\begin{center}
+\begin{tabular}{|l|L{10cm}|}\hline
+機能 & 内容 \\\hline
+一覧表示 & 登録されている商品を表形式で一覧表示する \\\hline
+詳細表示 & 一覧で商品名をクリックすると，その商品の詳細を表示する \\\hline
+追加 & フォームに入力して，新しい商品を登録する \\\hline
+編集 & 登録されている商品の内容を書き換える \\\hline
+削除 & 登録されている商品を削除する \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{利用するURL}
+Webブラウザで次のURLを開く．
+\begin{center}
+\begin{tabular}{|l|l|}\hline
+システム & URL \\\hline
+丸亀製麺商品管理メニュー & \url{http://localhost:8080/marugame} \\\hline
+スタバ商品管理メニュー & \url{http://localhost:8080/starbucks} \\\hline
+サーティーワン商品管理メニュー & \url{http://localhost:8080/thirtyone} \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{一覧を見る}
+\url{http://localhost:8080/marugame} を開くと，商品の一覧（ID・商品名・分類・価格）が表示される．
+
+\subsection{詳細を見る}
+一覧ページで商品名（リンク）をクリックすると，その商品の詳細ページが表示される．
+詳細ページには「編集」「削除」「商品一覧に戻る」のリンクがある．
+
+\subsection{商品を追加する}
+\begin{enumerate}
+  \item 一覧ページ下部の「追加」をクリックする
+  \item 新規登録フォームに下表の項目を入力し，「登録」ボタンを押す
+  \item 一覧ページが表示され，追加した商品が一番下に表示される．IDは自動で付けられる
+\end{enumerate}
+\begin{center}
+\begin{tabular}{|l|l|L{8cm}|}\hline
+項目 & 入力 & 内容 \\\hline
+商品名 & 必須 & 商品の名前 \\\hline
+分類 & 必須 & うどん/天ぷら/おむすび/その他 \\\hline
+サイズ & 任意 & 並/大/得．サイズがない商品は空欄 \\\hline
+価格 & 必須 & 税込価格（円）．数字で入力する \\\hline
+説明 & 任意 & 商品の説明 \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{商品を編集する}
+\begin{enumerate}
+  \item 詳細ページの「編集」をクリックする
+  \item 現在の内容が入力された状態でフォームが表示されるので，変更したい項目を書き換える
+  \item 「登録」ボタンを押すと，変更後の詳細ページが表示される
+  \item 変更をやめる場合は「変更せずに戻る」をクリックする
+\end{enumerate}
+
+\subsection{商品を削除する}
+\begin{enumerate}
+  \item 詳細ページの「削除」をクリックする
+  \item 確認ダイアログが表示されるので，削除してよければ「OK」を押す
+  \item 商品が削除され，一覧ページが表示される
+\end{enumerate}
+
+\subsection{注意事項}
+\begin{itemize}
+  \item サーバが再起動されると，追加・編集・削除した内容は失われ，初期データに戻る
+  \item 削除した商品は元に戻せない
+  \item 初期データの価格などは動作確認用のサンプルであり，実際の価格とは異なる場合がある
+\end{itemize}
+
+%=====================================================================
+\part{管理者向け}
+
+\section{システムの管理}
+3つのシステムは，1つのサーバプログラム（\texttt{app5.js}）で動作する．
+そのため，管理者は1つのサーバを起動・停止するだけで，3システムすべてを管理できる．
+
+\subsection{動作環境}
+\begin{itemize}
+  \item Node.js
+  \item npmパッケージ：express，ejs（\texttt{package.json} に記載）
+  \item 使用ポート：8080
+\end{itemize}
+
+\subsection{導入方法}
+次のコマンドで，ソースコードを取得し，必要なパッケージをインストールする．
+\begin{verbatim}
+$ git clone https://github.com/ayuyu3/webpro_06.git
+$ cd webpro_06
+$ npm install
+\end{verbatim}
+
+\subsection{起動と停止}
+次のコマンドでサーバを起動する．
+\begin{verbatim}
+$ node app5.js
+Example app listening on port 8080!
+\end{verbatim}
+上のように表示されれば起動している．
+停止するには，サーバを実行しているターミナルで \texttt{Ctrl + C} を押す．
+\texttt{app5.js} を変更した場合は，一度停止してから再び起動する．
+
+\subsection{データの管理}
+\begin{itemize}
+  \item データはデータベースを使用せず，\texttt{app5.js} 内の変数に記録している
+  \item 各システムの初期データは，次の変数に定義している
+\end{itemize}
+\begin{center}
+\begin{tabular}{|l|l|}\hline
+システム & 変数名 \\\hline
+丸亀製麺商品管理メニュー & \texttt{marugame} \\\hline
+スタバ商品管理メニュー & \texttt{starbucks} \\\hline
+サーティーワン商品管理メニュー & \texttt{thirtyone} \\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item 初期データを変更する場合は，\texttt{app5.js} の該当する変数を編集し，サーバを再起動する
+  \item 利用者が追加・編集・削除した内容は，サーバを停止すると失われる
+  \item 追加・更新を行うたびに，サーバを実行しているターミナルに現在のデータ全体が表示される（\texttt{console.log}）．データの確認に利用できる
+\end{itemize}
+
+\subsection{トラブルシューティング}
+\begin{center}
+\begin{tabular}{|L{6.5cm}|L{6.5cm}|}\hline
+症状 & 対処 \\\hline
+\texttt{Cannot find module 'express'} と表示される & \texttt{npm install} を実行する \\\hline
+\texttt{EADDRINUSE} と表示される & 別のプログラムがポート8080を使用している．先に起動したサーバを停止する \\\hline
+存在しない番号のURL（例：\url{/marugame/99}）を開くとエラーになる & 一覧ページから操作するよう利用者に案内する \\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\part{開発者向け}
+
+\section{3システム共通の設計}
+本章では，3システムに共通する設計を説明する．各システムの詳細は次章以降に記載する．
+
+\subsection{統一したリソース名}
+3システムは，次のリソース名とメソッドを共通で使用する．
+表中の \texttt{○○} は各システムの変数名（\texttt{marugame}，\texttt{starbucks}，\texttt{thirtyone}）に置き換える．
+\texttt{:number} は配列の何番目か（0から数える）を表すパスパラメータであり，IDとは異なる．
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|l|l|l|}\hline
+機能 & 表示・フォーム & 実際の処理 & 応答 \\\hline
+一覧表示 & GET \texttt{/○○} & -- & 一覧ページ \\\hline
+新規登録 & GET \texttt{/○○/create} & POST \texttt{/○○} & 一覧へリダイレクト \\\hline
+詳細表示 & GET \texttt{/○○/:number} & -- & 詳細ページ \\\hline
+編集・更新 & GET \texttt{/○○/edit/:number} & POST \texttt{/○○/update/:number} & 詳細へリダイレクト \\\hline
+削除 & 詳細ページのリンク & GET \texttt{/○○/delete/:number} & 一覧へリダイレクト \\\hline
+\end{tabular}}
+\end{center}
+\texttt{GET /○○/create} は，新規登録フォーム \texttt{/public/○○\_new.html} にリダイレクトする．
+
+\subsection{統一したページ遷移}
+\begin{itemize}
+  \item 一覧ページ下部の「追加」から新規登録フォームを開く
+  \item 一覧ページで名前をクリックすると詳細ページを開く
+  \item 詳細ページに「編集」「削除」「一覧に戻る」を置く
+  \item 削除は詳細ページから行い，確認ダイアログを表示する
+\end{itemize}
+
+\subsection{授業で示されたkeiyo2との違いと理由}
+\begin{center}
+\begin{tabular}{|L{3cm}|L{3.6cm}|L{3.6cm}|L{3.6cm}|}\hline
+項目 & keiyo2 & 3システム & 理由 \\\hline
+新規登録後 & 一覧ページをそのまま表示する & 一覧ページにリダイレクトする & ブラウザで再読み込みしたときに，同じデータが二重に登録されるのを防ぐため \\\hline
+更新後 & 一覧ページにリダイレクトする & 更新した項目の詳細ページにリダイレクトする & 変更結果をすぐ確認できるようにするため \\\hline
+追加時のID & データ数+1 & 最後のデータのID+1 & 削除後に追加してもIDが重複しないようにするため \\\hline
+削除 & 確認なしで削除する & 確認ダイアログを表示する & 削除は元に戻せないため，誤操作を防ぐため \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{リクエストの受け取り方}
+\begin{itemize}
+  \item パスパラメータ（\texttt{:number}）は \texttt{req.params} で受け取る
+  \item 新規登録・更新のフォームは POST で送信し，リクエストボディを \texttt{req.body} で受け取る
+  \item \texttt{req.body} を使うため，\texttt{app.use(express.urlencoded(\{ extended: true \}));} を記述している
+  \item \texttt{app5.js} の先頭には \texttt{"use strict";} を記述している
+\end{itemize}
+
+\subsection{授業で説明していない技術}
+\begin{center}
+\begin{tabular}{|L{3.2cm}|L{5cm}|L{5cm}|}\hline
+技術 & 概要 & 採用理由 \\\hline
+\texttt{confirm()} と \texttt{onclick} 属性 &
+\texttt{confirm()} はOK/キャンセルを選ぶダイアログを表示し，OKならtrueを返す．リンクの \texttt{onclick} で false を返すとページを移動しない &
+削除は元に戻せないため，削除前に確認して誤操作を防ぐため \\\hline
+\texttt{input} 要素の \texttt{value} 属性 &
+入力欄に初期値を設定する &
+編集フォームで現在の値を最初から表示し，変えたい項目だけ書き換えられるようにするため \\\hline
+\end{tabular}
+\end{center}
+
+%---------------------------------------------------------------------
+\section{丸亀製麺商品管理メニュー}
+丸亀製麺のうどん・天ぷら・おむすびなどの商品を管理するシステムである．
+
+\subsection{ファイル構成}
+\begin{center}
+\begin{tabular}{|l|L{9cm}|}\hline
+ファイル & 役割 \\\hline
+\texttt{app5.js} & サーバプログラム．変数 \texttt{marugame} の定義と，すべての処理を記述する \\\hline
+\texttt{views/marugame.ejs} & 一覧表示のテンプレート \\\hline
+\texttt{views/marugame\_detail.ejs} & 詳細表示のテンプレート．編集・削除のリンクを含む \\\hline
+\texttt{views/marugame\_edit.ejs} & 編集フォームのテンプレート．現在の値を入力済みで表示する \\\hline
+\texttt{public/marugame\_new.html} & 新規登録フォーム（静的ファイル） \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{データ構造（スキーマ）}
+データはオブジェクトの配列として，変数 \texttt{marugame} に記録する．
+\begin{center}
+\begin{tabular}{|l|l|L{6cm}|L{3cm}|}\hline
+項目名 & 型 & 内容 & 例 \\\hline
+\texttt{id} & 数値 & 商品ID．追加時に自動で付与する & 1 \\\hline
+\texttt{name} & 文字列 & 商品名 & 釜揚げうどん \\\hline
+\texttt{category} & 文字列 & 分類（うどん/天ぷら/おむすび/その他） & うどん \\\hline
+\texttt{size} & 文字列 & サイズ（並/大/得）．ない商品は空 & 並 \\\hline
+\texttt{price} & 数値 & 税込価格（円） & 390 \\\hline
+\texttt{description} & 文字列 & 商品の説明 & 茹でたての看板商品 \\\hline
+\end{tabular}
+\end{center}
+
+\needspace{12\baselineskip}
+\subsection{ページ遷移図}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  page/.style={draw, rounded corners, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  proc/.style={draw, dashed, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  lab/.style={font=\small, fill=white, inner sep=1pt},
+  >=Stealth]
+\node[page] (list)   at (0,0)      {/marugame};
+\node[proc] (create) at (-7.8,-2.2)   {GET /marugame/create};
+\node[page] (new)    at (-7.8,-4.4)   {/public/marugame\_new.html};
+\node[proc] (post)   at (-7.8,-6.6)   {POST /marugame};
+\node[page] (detail) at (0,-2.2)    {/marugame/:number};
+\node[page] (edit)   at (0,-4.4)    {/marugame/edit/:number};
+\node[proc] (update) at (0,-6.6)    {POST /marugame/update/:number};
+\node[proc] (delete) at (7.5,-4.4)  {GET /marugame/delete/:number};
+\draw[->] ([yshift=2mm]list.west) -| node[lab, pos=0.25]{追加} (create.north);
+\draw[->] (create) -- node[lab]{リダイレクト} (new);
+\draw[->] (new) -- node[lab]{登録} (post);
+\draw[->] (post.west) -- ++(-0.8,0) |- node[lab, pos=0.25]{リダイレクト} ([yshift=-2mm]list.west);
+\draw[->] ([xshift=6mm]list.south) -- node[lab, right=1mm]{商品名をクリック} ([xshift=6mm]detail.north);
+\draw[->] ([xshift=-6mm]detail.north) -- node[lab, left=1mm]{一覧に戻る} ([xshift=-6mm]list.south);
+\draw[->] (detail) -- node[lab]{編集} (edit);
+\draw[->] (edit) -- node[lab]{登録} (update);
+\draw[->] (update.west) -- ++(-0.8,0) |- node[lab, pos=0.75, above]{リダイレクト} (detail.west);
+\draw[->] (detail.east) -| node[lab, pos=0.25]{削除} (delete.north);
+\draw[->] (delete.east) -- ++(0.8,0) |- node[lab, pos=0.25]{リダイレクト} (list.east);
+\end{tikzpicture}}
+
+\small 実線の枠：表示されるページ／破線の枠：処理だけを行い，別のページにリダイレクトするリソース
+\end{center}
+
+\subsection{リソース名と処理}
+\begin{center}
+\begin{tabular}{|l|l|L{7.5cm}|}\hline
+メソッド & リソース名 & 処理 \\\hline
+GET & \texttt{/marugame} & 配列 \texttt{marugame} 全体を \texttt{marugame.ejs} に渡して一覧を表示する \\\hline
+GET & \texttt{/marugame/create} & \texttt{/public/marugame\_new.html} にリダイレクトする \\\hline
+GET & \texttt{/marugame/:number} & \texttt{marugame[number]} と番号を \texttt{marugame\_detail.ejs} に渡して詳細を表示する \\\hline
+GET & \texttt{/marugame/delete/:number} & \texttt{splice} で \texttt{marugame[number]} を取り除き，一覧にリダイレクトする \\\hline
+POST & \texttt{/marugame} & リクエストボディから新しいデータを作り，\texttt{push} で末尾に追加して一覧にリダイレクトする．IDは最後のデータのID+1とする \\\hline
+GET & \texttt{/marugame/edit/:number} & \texttt{marugame[number]} と番号を \texttt{marugame\_edit.ejs} に渡して編集フォームを表示する \\\hline
+POST & \texttt{/marugame/update/:number} & \texttt{marugame[number]} の各項目をリクエストボディの値で書き換え，詳細ページにリダイレクトする \\\hline
+\end{tabular}
+\end{center}
+\texttt{/marugame/create} は \texttt{/marugame/:number} より前に記述する．逆にすると \texttt{create} が \texttt{:number} として扱われる．
+
+\subsection{新規登録・更新で送るパラメータ}
+\texttt{POST /marugame} と \texttt{POST /marugame/update/:number} は，リクエストボディで次のパラメータを受け取る．
+IDは利用者に入力させず，サーバ側で決める．
+\begin{center}
+\begin{tabular}{|l|l|l|L{6.5cm}|}\hline
+パラメータ名 & type属性 & 入力 & 内容 \\\hline
+\texttt{name} & text & 必須 & 商品名 \\\hline
+\texttt{category} & text & 必須 & 分類（うどん/天ぷら/おむすび/その他） \\\hline
+\texttt{size} & text & 任意 & サイズ（並/大/得）．ない商品は空 \\\hline
+\texttt{price} & number & 必須 & 税込価格（円） \\\hline
+\texttt{description} & text & 任意 & 商品の説明 \\\hline
+\end{tabular}
+\end{center}
+
+%---------------------------------------------------------------------
+\section{スタバ商品管理メニュー}
+スターバックスのドリンク・フードを管理するシステムである．
+
+\subsection{ファイル構成}
+\begin{center}
+\begin{tabular}{|l|L{9cm}|}\hline
+ファイル & 役割 \\\hline
+\texttt{app5.js} & サーバプログラム．変数 \texttt{starbucks} の定義と，すべての処理を記述する \\\hline
+\texttt{views/starbucks.ejs} & 一覧表示のテンプレート \\\hline
+\texttt{views/starbucks\_detail.ejs} & 詳細表示のテンプレート．編集・削除のリンクを含む \\\hline
+\texttt{views/starbucks\_edit.ejs} & 編集フォームのテンプレート．現在の値を入力済みで表示する \\\hline
+\texttt{public/starbucks\_new.html} & 新規登録フォーム（静的ファイル） \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{データ構造（スキーマ）}
+データはオブジェクトの配列として，変数 \texttt{starbucks} に記録する．
+\begin{center}
+\begin{tabular}{|l|l|L{6cm}|L{3cm}|}\hline
+項目名 & 型 & 内容 & 例 \\\hline
+\texttt{id} & 数値 & 商品ID．追加時に自動で付与する & 1 \\\hline
+\texttt{name} & 文字列 & 商品名 & スターバックス ラテ \\\hline
+\texttt{category} & 文字列 & 分類（ドリンク/フード） & ドリンク \\\hline
+\texttt{temperature} & 文字列 & ホット/アイス．フードは空 & ホット/アイス \\\hline
+\texttt{size} & 文字列 & 価格の基準サイズ（Short/Tall/Grande/Venti） & Tall \\\hline
+\texttt{price} & 数値 & 基準サイズの税込価格（円） & 495 \\\hline
+\texttt{description} & 文字列 & 商品の説明 & 定番のラテ \\\hline
+\end{tabular}
+\end{center}
+
+\needspace{12\baselineskip}
+\subsection{ページ遷移図}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  page/.style={draw, rounded corners, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  proc/.style={draw, dashed, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  lab/.style={font=\small, fill=white, inner sep=1pt},
+  >=Stealth]
+\node[page] (list)   at (0,0)      {/starbucks};
+\node[proc] (create) at (-7.8,-2.2)   {GET /starbucks/create};
+\node[page] (new)    at (-7.8,-4.4)   {/public/starbucks\_new.html};
+\node[proc] (post)   at (-7.8,-6.6)   {POST /starbucks};
+\node[page] (detail) at (0,-2.2)    {/starbucks/:number};
+\node[page] (edit)   at (0,-4.4)    {/starbucks/edit/:number};
+\node[proc] (update) at (0,-6.6)    {POST /starbucks/update/:number};
+\node[proc] (delete) at (7.5,-4.4)  {GET /starbucks/delete/:number};
+\draw[->] ([yshift=2mm]list.west) -| node[lab, pos=0.25]{追加} (create.north);
+\draw[->] (create) -- node[lab]{リダイレクト} (new);
+\draw[->] (new) -- node[lab]{登録} (post);
+\draw[->] (post.west) -- ++(-0.8,0) |- node[lab, pos=0.25]{リダイレクト} ([yshift=-2mm]list.west);
+\draw[->] ([xshift=6mm]list.south) -- node[lab, right=1mm]{商品名をクリック} ([xshift=6mm]detail.north);
+\draw[->] ([xshift=-6mm]detail.north) -- node[lab, left=1mm]{一覧に戻る} ([xshift=-6mm]list.south);
+\draw[->] (detail) -- node[lab]{編集} (edit);
+\draw[->] (edit) -- node[lab]{登録} (update);
+\draw[->] (update.west) -- ++(-0.8,0) |- node[lab, pos=0.75, above]{リダイレクト} (detail.west);
+\draw[->] (detail.east) -| node[lab, pos=0.25]{削除} (delete.north);
+\draw[->] (delete.east) -- ++(0.8,0) |- node[lab, pos=0.25]{リダイレクト} (list.east);
+\end{tikzpicture}}
+
+\small 実線の枠：表示されるページ／破線の枠：処理だけを行い，別のページにリダイレクトするリソース
+\end{center}
+
+\subsection{リソース名と処理}
+\begin{center}
+\begin{tabular}{|l|l|L{7.5cm}|}\hline
+メソッド & リソース名 & 処理 \\\hline
+GET & \texttt{/starbucks} & 配列 \texttt{starbucks} 全体を \texttt{starbucks.ejs} に渡して一覧を表示する \\\hline
+GET & \texttt{/starbucks/create} & \texttt{/public/starbucks\_new.html} にリダイレクトする \\\hline
+GET & \texttt{/starbucks/:number} & \texttt{starbucks[number]} と番号を \texttt{starbucks\_detail.ejs} に渡して詳細を表示する \\\hline
+GET & \texttt{/starbucks/delete/:number} & \texttt{splice} で \texttt{starbucks[number]} を取り除き，一覧にリダイレクトする \\\hline
+POST & \texttt{/starbucks} & リクエストボディから新しいデータを作り，\texttt{push} で末尾に追加して一覧にリダイレクトする．IDは最後のデータのID+1とする \\\hline
+GET & \texttt{/starbucks/edit/:number} & \texttt{starbucks[number]} と番号を \texttt{starbucks\_edit.ejs} に渡して編集フォームを表示する \\\hline
+POST & \texttt{/starbucks/update/:number} & \texttt{starbucks[number]} の各項目をリクエストボディの値で書き換え，詳細ページにリダイレクトする \\\hline
+\end{tabular}
+\end{center}
+\texttt{/starbucks/create} は \texttt{/starbucks/:number} より前に記述する．逆にすると \texttt{create} が \texttt{:number} として扱われる．
+
+\subsection{新規登録・更新で送るパラメータ}
+\texttt{POST /starbucks} と \texttt{POST /starbucks/update/:number} は，リクエストボディで次のパラメータを受け取る．
+IDは利用者に入力させず，サーバ側で決める．
+\begin{center}
+\begin{tabular}{|l|l|l|L{6.5cm}|}\hline
+パラメータ名 & type属性 & 入力 & 内容 \\\hline
+\texttt{name} & text & 必須 & 商品名 \\\hline
+\texttt{category} & text & 必須 & 分類（ドリンク/フード） \\\hline
+\texttt{temperature} & text & 任意 & ホット/アイス．フードは空 \\\hline
+\texttt{size} & text & 任意 & 価格の基準サイズ（Short/Tall/Grande/Venti） \\\hline
+\texttt{price} & number & 必須 & 基準サイズの税込価格（円） \\\hline
+\texttt{description} & text & 任意 & 商品の説明 \\\hline
+\end{tabular}
+\end{center}
+
+%---------------------------------------------------------------------
+\section{サーティーワン商品管理メニュー}
+サーティワンアイスクリームのフレーバーを管理するシステムである．
+
+\subsection{ファイル構成}
+\begin{center}
+\begin{tabular}{|l|L{9cm}|}\hline
+ファイル & 役割 \\\hline
+\texttt{app5.js} & サーバプログラム．変数 \texttt{thirtyone} の定義と，すべての処理を記述する \\\hline
+\texttt{views/thirtyone.ejs} & 一覧表示のテンプレート \\\hline
+\texttt{views/thirtyone\_detail.ejs} & 詳細表示のテンプレート．編集・削除のリンクを含む \\\hline
+\texttt{views/thirtyone\_edit.ejs} & 編集フォームのテンプレート．現在の値を入力済みで表示する \\\hline
+\texttt{public/thirtyone\_new.html} & 新規登録フォーム（静的ファイル） \\\hline
+\end{tabular}
+\end{center}
+
+\subsection{データ構造（スキーマ）}
+データはオブジェクトの配列として，変数 \texttt{thirtyone} に記録する．
+\begin{center}
+\begin{tabular}{|l|l|L{6cm}|L{3cm}|}\hline
+項目名 & 型 & 内容 & 例 \\\hline
+\texttt{id} & 数値 & フレーバーID．追加時に自動で付与する & 1 \\\hline
+\texttt{name} & 文字列 & フレーバー名 & ポッピングシャワー \\\hline
+\texttt{type} & 文字列 & 種類（レギュラー/季節限定） & レギュラー \\\hline
+\texttt{taste} & 文字列 & 主な味 & ミント \\\hline
+\texttt{price} & 数値 & シングル・レギュラーの税込価格（円） & 390 \\\hline
+\texttt{description} & 文字列 & フレーバーの説明 & パチパチキャンディ入り \\\hline
+\end{tabular}
+\end{center}
+
+\needspace{12\baselineskip}
+\subsection{ページ遷移図}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  page/.style={draw, rounded corners, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  proc/.style={draw, dashed, fill=white, font=\ttfamily, minimum height=8mm, inner sep=5pt},
+  lab/.style={font=\small, fill=white, inner sep=1pt},
+  >=Stealth]
+\node[page] (list)   at (0,0)      {/thirtyone};
+\node[proc] (create) at (-7.8,-2.2)   {GET /thirtyone/create};
+\node[page] (new)    at (-7.8,-4.4)   {/public/thirtyone\_new.html};
+\node[proc] (post)   at (-7.8,-6.6)   {POST /thirtyone};
+\node[page] (detail) at (0,-2.2)    {/thirtyone/:number};
+\node[page] (edit)   at (0,-4.4)    {/thirtyone/edit/:number};
+\node[proc] (update) at (0,-6.6)    {POST /thirtyone/update/:number};
+\node[proc] (delete) at (7.5,-4.4)  {GET /thirtyone/delete/:number};
+\draw[->] ([yshift=2mm]list.west) -| node[lab, pos=0.25]{追加} (create.north);
+\draw[->] (create) -- node[lab]{リダイレクト} (new);
+\draw[->] (new) -- node[lab]{登録} (post);
+\draw[->] (post.west) -- ++(-0.8,0) |- node[lab, pos=0.25]{リダイレクト} ([yshift=-2mm]list.west);
+\draw[->] ([xshift=6mm]list.south) -- node[lab, right=1mm]{フレーバー名をクリック} ([xshift=6mm]detail.north);
+\draw[->] ([xshift=-6mm]detail.north) -- node[lab, left=1mm]{一覧に戻る} ([xshift=-6mm]list.south);
+\draw[->] (detail) -- node[lab]{編集} (edit);
+\draw[->] (edit) -- node[lab]{登録} (update);
+\draw[->] (update.west) -- ++(-0.8,0) |- node[lab, pos=0.75, above]{リダイレクト} (detail.west);
+\draw[->] (detail.east) -| node[lab, pos=0.25]{削除} (delete.north);
+\draw[->] (delete.east) -- ++(0.8,0) |- node[lab, pos=0.25]{リダイレクト} (list.east);
+\end{tikzpicture}}
+
+\small 実線の枠：表示されるページ／破線の枠：処理だけを行い，別のページにリダイレクトするリソース
+\end{center}
+
+\subsection{リソース名と処理}
+\begin{center}
+\begin{tabular}{|l|l|L{7.5cm}|}\hline
+メソッド & リソース名 & 処理 \\\hline
+GET & \texttt{/thirtyone} & 配列 \texttt{thirtyone} 全体を \texttt{thirtyone.ejs} に渡して一覧を表示する \\\hline
+GET & \texttt{/thirtyone/create} & \texttt{/public/thirtyone\_new.html} にリダイレクトする \\\hline
+GET & \texttt{/thirtyone/:number} & \texttt{thirtyone[number]} と番号を \texttt{thirtyone\_detail.ejs} に渡して詳細を表示する \\\hline
+GET & \texttt{/thirtyone/delete/:number} & \texttt{splice} で \texttt{thirtyone[number]} を取り除き，一覧にリダイレクトする \\\hline
+POST & \texttt{/thirtyone} & リクエストボディから新しいデータを作り，\texttt{push} で末尾に追加して一覧にリダイレクトする．IDは最後のデータのID+1とする \\\hline
+GET & \texttt{/thirtyone/edit/:number} & \texttt{thirtyone[number]} と番号を \texttt{thirtyone\_edit.ejs} に渡して編集フォームを表示する \\\hline
+POST & \texttt{/thirtyone/update/:number} & \texttt{thirtyone[number]} の各項目をリクエストボディの値で書き換え，詳細ページにリダイレクトする \\\hline
+\end{tabular}
+\end{center}
+\texttt{/thirtyone/create} は \texttt{/thirtyone/:number} より前に記述する．逆にすると \texttt{create} が \texttt{:number} として扱われる．
+
+\subsection{新規登録・更新で送るパラメータ}
+\texttt{POST /thirtyone} と \texttt{POST /thirtyone/update/:number} は，リクエストボディで次のパラメータを受け取る．
+IDは利用者に入力させず，サーバ側で決める．
+\begin{center}
+\begin{tabular}{|l|l|l|L{6.5cm}|}\hline
+パラメータ名 & type属性 & 入力 & 内容 \\\hline
+\texttt{name} & text & 必須 & フレーバー名 \\\hline
+\texttt{type} & text & 必須 & 種類（レギュラー/季節限定） \\\hline
+\texttt{taste} & text & 任意 & 主な味 \\\hline
+\texttt{price} & number & 必須 & シングル・レギュラーの税込価格（円） \\\hline
+\texttt{description} & text & 任意 & フレーバーの説明 \\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section*{今後の予定}
+\addcontentsline{toc}{section}{今後の予定}
+レポートに記述する項目が追加で指示された場合は，本仕様書に追記する．
+
+\end{document}
