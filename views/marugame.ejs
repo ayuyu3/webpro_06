@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>丸亀製麺の商品</title>
+</head>
+<body>
+  <h2>丸亀製麺の商品一覧</h2>
+  <p><a href="/public/marugame_add.html">商品を追加する</a></p>
+  <table>
+    <tr><th>ID</th><th>商品名</th><th>分類</th><th>価格</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/marugame/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.category %></td>
+        <td><%= row.price %>円</td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+</body>
+</html>

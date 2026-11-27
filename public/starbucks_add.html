@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>スタバの商品を追加する</title>
+</head>
+<body>
+    <form action="/starbucks_add">
+        <label for="id">ID</label>
+        <input type="number" name="id" id="id" required>
+
+        <label for="name">商品名</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="category">分類</label>
+        <input type="text" name="category" id="category" required>
+
+        <label for="temperature">ホット/アイス</label>
+        <input type="text" name="temperature" id="temperature">
+
+        <label for="size">基準サイズ</label>
+        <input type="text" name="size" id="size">
+
+        <label for="price">価格</label>
+        <input type="number" name="price" id="price" required>
+
+        <label for="description">説明</label>
+        <input type="text" name="description" id="description">
+
+        <input type="submit" values="登録">
+    </form>
+    <a href="/starbucks">商品一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>を変更する</title>
+</head>
+<body>
+  <h2><%= data.name %>を変更する</h2>
+  <form action="/marugame/update/<%= number %>">
+    <label for="id">ID</label>
+    <input type="number" name="id" id="id" value="<%= data.id %>" required>
+
+    <label for="name">商品名</label>
+    <input type="text" name="name" id="name" value="<%= data.name %>" required>
+
+    <label for="category">分類</label>
+    <input type="text" name="category" id="category" value="<%= data.category %>" required>
+
+    <label for="size">サイズ</label>
+    <input type="text" name="size" id="size" value="<%= data.size %>">
+
+    <label for="price">価格</label>
+    <input type="number" name="price" id="price" value="<%= data.price %>" required>
+
+    <label for="description">説明</label>
+    <input type="text" name="description" id="description" value="<%= data.description %>">
+
+    <input type="submit" value="変更する">
+  </form>
+  <a href="/marugame/<%= number %>">変更せずに戻る</a>
+</body>
+</html>

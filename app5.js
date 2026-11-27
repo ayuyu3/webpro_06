@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -62,6 +64,200 @@ app.get("/keiyo2_add", (req, res) => {
   res.redirect('/public/keiyo2_add.html');
 });
 
+
+// ---- 丸亀製麺商品管理メニュー ----
+let marugame = [
+  { id:1, name:"釜揚げうどん", category:"うどん", size:"並", price:390, description:"茹でたてのうどんをそのまま味わう看板商品" },
+  { id:2, name:"かけうどん", category:"うどん", size:"並", price:390, description:"いりこだしのきいた定番のうどん" },
+  { id:3, name:"ぶっかけうどん", category:"うどん", size:"並", price:430, description:"濃いめのだしをかけて食べるうどん" },
+  { id:4, name:"明太釜玉うどん", category:"うどん", size:"並", price:590, description:"釜揚げうどんに明太子と卵をのせたもの" },
+  { id:5, name:"かしわ天", category:"天ぷら", size:"", price:180, description:"鶏もも肉の天ぷら" },
+  { id:6, name:"かぼちゃ天", category:"天ぷら", size:"", price:140, description:"ほくほくのかぼちゃの天ぷら" },
+  { id:7, name:"鮭おむすび", category:"おむすび", size:"", price:160, description:"焼き鮭を包んだおむすび" },
+];
+
+app.get("/marugame", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('marugame', {data: marugame} );
+});
+
+app.get("/marugame/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = marugame[ number ];
+  res.render('marugame_detail', {data: detail, number: number} );
+});
+
+// 変更フォームを表示する
+app.get("/marugame/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = marugame[ number ];
+  res.render('marugame_edit', {data: detail, number: number} );
+});
+
+// 変更フォームの内容でデータを書き換える
+app.get("/marugame/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  marugame[ number ].id = req.query.id;
+  marugame[ number ].name = req.query.name;
+  marugame[ number ].category = req.query.category;
+  marugame[ number ].size = req.query.size;
+  marugame[ number ].price = req.query.price;
+  marugame[ number ].description = req.query.description;
+  res.redirect('/marugame/' + number );
+});
+
+// データを削除する
+app.get("/marugame/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  marugame.splice( number, 1 );
+  res.redirect('/marugame');
+});
+
+app.get("/marugame_add", (req, res) => {
+  let id = req.query.id;
+  let name = req.query.name;
+  let category = req.query.category;
+  let size = req.query.size;
+  let price = req.query.price;
+  let description = req.query.description;
+  let newdata = { id: id, name: name, category: category, size: size, price: price, description: description };
+  marugame.push( newdata );
+  res.redirect('/public/marugame_add.html');
+});
+
+// ---- スタバ商品管理メニュー ----
+let starbucks = [
+  { id:1, name:"スターバックス ラテ", category:"ドリンク", temperature:"ホット/アイス", size:"Tall", price:495, description:"エスプレッソとミルクの定番ドリンク" },
+  { id:2, name:"ドリップ コーヒー", category:"ドリンク", temperature:"ホット", size:"Tall", price:445, description:"その日のおすすめの豆で淹れるコーヒー" },
+  { id:3, name:"キャラメル マキアート", category:"ドリンク", temperature:"ホット/アイス", size:"Tall", price:565, description:"バニラシロップとキャラメルソースのラテ" },
+  { id:4, name:"抹茶 ティー ラテ", category:"ドリンク", temperature:"ホット/アイス", size:"Tall", price:545, description:"抹茶とミルクを合わせたラテ" },
+  { id:5, name:"ダーク モカ チップ フラペチーノ", category:"ドリンク", temperature:"アイス", size:"Tall", price:590, description:"チョコチップ入りのフラペチーノ" },
+  { id:6, name:"チョコレートチャンクスコーン", category:"フード", temperature:"", size:"", price:310, description:"チョコレートがごろっと入ったスコーン" },
+  { id:7, name:"ハム＆マリボーチーズ 石窯フィローネ", category:"フード", temperature:"", size:"", price:500, description:"ハムとチーズをはさんだサンドイッチ" },
+];
+
+app.get("/starbucks", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('starbucks', {data: starbucks} );
+});
+
+app.get("/starbucks/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = starbucks[ number ];
+  res.render('starbucks_detail', {data: detail, number: number} );
+});
+
+// 変更フォームを表示する
+app.get("/starbucks/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = starbucks[ number ];
+  res.render('starbucks_edit', {data: detail, number: number} );
+});
+
+// 変更フォームの内容でデータを書き換える
+app.get("/starbucks/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  starbucks[ number ].id = req.query.id;
+  starbucks[ number ].name = req.query.name;
+  starbucks[ number ].category = req.query.category;
+  starbucks[ number ].temperature = req.query.temperature;
+  starbucks[ number ].size = req.query.size;
+  starbucks[ number ].price = req.query.price;
+  starbucks[ number ].description = req.query.description;
+  res.redirect('/starbucks/' + number );
+});
+
+// データを削除する
+app.get("/starbucks/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  starbucks.splice( number, 1 );
+  res.redirect('/starbucks');
+});
+
+app.get("/starbucks_add", (req, res) => {
+  let id = req.query.id;
+  let name = req.query.name;
+  let category = req.query.category;
+  let temperature = req.query.temperature;
+  let size = req.query.size;
+  let price = req.query.price;
+  let description = req.query.description;
+  let newdata = { id: id, name: name, category: category, temperature: temperature, size: size, price: price, description: description };
+  starbucks.push( newdata );
+  res.redirect('/public/starbucks_add.html');
+});
+
+// ---- サーティーワン商品管理メニュー ----
+let thirtyone = [
+  { id:1, name:"ポッピングシャワー", type:"レギュラー", taste:"ミント", price:390, description:"ミントとチェリーにパチパチキャンディ入り" },
+  { id:2, name:"ラブポーションサーティワン", type:"レギュラー", taste:"フルーツ", price:390, description:"ラズベリーとホワイトチョコのアイス" },
+  { id:3, name:"チョコレートミント", type:"レギュラー", taste:"ミント", price:390, description:"ミントアイスにチョコチップ入り" },
+  { id:4, name:"キャラメルリボン", type:"レギュラー", taste:"キャラメル", price:390, description:"バニラアイスにキャラメルソースのリボン" },
+  { id:5, name:"ストロベリーチーズケーキ", type:"レギュラー", taste:"チーズ", price:390, description:"チーズケーキアイスにいちごとケーキのかけら" },
+  { id:6, name:"ジャモカアーモンドファッジ", type:"レギュラー", taste:"コーヒー", price:390, description:"コーヒーアイスにアーモンドとファッジ" },
+  { id:7, name:"バニラ", type:"レギュラー", taste:"バニラ", price:390, description:"シンプルなバニラアイス" },
+];
+
+app.get("/thirtyone", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('thirtyone', {data: thirtyone} );
+});
+
+app.get("/thirtyone/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = thirtyone[ number ];
+  res.render('thirtyone_detail', {data: detail, number: number} );
+});
+
+// 変更フォームを表示する
+app.get("/thirtyone/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = thirtyone[ number ];
+  res.render('thirtyone_edit', {data: detail, number: number} );
+});
+
+// 変更フォームの内容でデータを書き換える
+app.get("/thirtyone/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  thirtyone[ number ].id = req.query.id;
+  thirtyone[ number ].name = req.query.name;
+  thirtyone[ number ].type = req.query.type;
+  thirtyone[ number ].taste = req.query.taste;
+  thirtyone[ number ].price = req.query.price;
+  thirtyone[ number ].description = req.query.description;
+  res.redirect('/thirtyone/' + number );
+});
+
+// データを削除する
+app.get("/thirtyone/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  thirtyone.splice( number, 1 );
+  res.redirect('/thirtyone');
+});
+
+app.get("/thirtyone_add", (req, res) => {
+  let id = req.query.id;
+  let name = req.query.name;
+  let type = req.query.type;
+  let taste = req.query.taste;
+  let price = req.query.price;
+  let description = req.query.description;
+  let newdata = { id: id, name: name, type: type, taste: taste, price: price, description: description };
+  thirtyone.push( newdata );
+  res.redirect('/public/thirtyone_add.html');
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";

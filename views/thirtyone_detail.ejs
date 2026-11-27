@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>フレーバー名</td><td><%= data.name %></td></tr>
+    <tr><td>種類</td><td><%= data.type %></td></tr>
+    <tr><td>主な味</td><td><%= data.taste %></td></tr>
+    <tr><td>価格</td><td><%= data.price %>円</td></tr>
+    <tr><td>説明</td><td><%= data.description %></td></tr>
+  </table>
+  <p><a href="/thirtyone/edit/<%= number %>">このフレーバーを変更する</a></p>
+  <form action="/thirtyone/delete/<%= number %>" onsubmit="return confirm('このフレーバーを削除しますか？');">
+    <input type="submit" value="このフレーバーを削除する">
+  </form>
+  <a href="/thirtyone">フレーバー一覧に戻る</a>
+</body>
+</html>
