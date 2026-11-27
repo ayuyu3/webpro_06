@@ -206,6 +206,7 @@ Example app listening on port 8080!
   \item 詳細ページに「編集」「削除」「一覧に戻る」を置く
   \item 削除は詳細ページから行い，確認ダイアログを表示する
 \end{itemize}
+3システムの間でリソース名とページ遷移に異なる点はない．
 
 \subsection{授業で示されたkeiyo2との違いと理由}
 \begin{center}
@@ -233,9 +234,6 @@ Example app listening on port 8080!
 \texttt{confirm()} と \texttt{onclick} 属性 &
 \texttt{confirm()} はOK/キャンセルを選ぶダイアログを表示し，OKならtrueを返す．リンクの \texttt{onclick} で false を返すとページを移動しない &
 削除は元に戻せないため，削除前に確認して誤操作を防ぐため \\\hline
-\texttt{input} 要素の \texttt{value} 属性 &
-入力欄に初期値を設定する &
-編集フォームで現在の値を最初から表示し，変えたい項目だけ書き換えられるようにするため \\\hline
 \end{tabular}
 \end{center}
 
