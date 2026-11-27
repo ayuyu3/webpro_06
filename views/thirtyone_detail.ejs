@@ -15,10 +15,8 @@
     <tr><td>価格</td><td><%= data.price %>円</td></tr>
     <tr><td>説明</td><td><%= data.description %></td></tr>
   </table>
-  <p><a href="/thirtyone/edit/<%= number %>">このフレーバーを変更する</a></p>
-  <form action="/thirtyone/delete/<%= number %>" onsubmit="return confirm('このフレーバーを削除しますか？');">
-    <input type="submit" value="このフレーバーを削除する">
-  </form>
+  <a href="/thirtyone/edit/<%= id %>">編集</a>
+  <a href="/thirtyone/delete/<%= id %>" onclick="return confirm('このフレーバーを削除しますか？');">削除</a>
   <a href="/thirtyone">フレーバー一覧に戻る</a>
 </body>
 </html>

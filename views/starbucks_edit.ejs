@@ -2,34 +2,24 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %>を変更する</title>
+  <title><%= data.name %></title>
 </head>
 <body>
-  <h2><%= data.name %>を変更する</h2>
-  <form action="/starbucks/update/<%= number %>">
-    <label for="id">ID</label>
-    <input type="number" name="id" id="id" value="<%= data.id %>" required>
-
-    <label for="name">商品名</label>
-    <input type="text" name="name" id="name" value="<%= data.name %>" required>
-
-    <label for="category">分類</label>
-    <input type="text" name="category" id="category" value="<%= data.category %>" required>
-
-    <label for="temperature">ホット/アイス</label>
-    <input type="text" name="temperature" id="temperature" value="<%= data.temperature %>">
-
-    <label for="size">基準サイズ</label>
-    <input type="text" name="size" id="size" value="<%= data.size %>">
-
-    <label for="price">価格</label>
-    <input type="number" name="price" id="price" value="<%= data.price %>" required>
-
-    <label for="description">説明</label>
-    <input type="text" name="description" id="description" value="<%= data.description %>">
-
-    <input type="submit" value="変更する">
+  <h2><%= data.name %>の編集</h2>
+  <form action="/starbucks/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td><label for="name">商品名</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td><label for="category">分類</label></td><td><input type="text" name="category" id="category" value="<%= data.category %>" required></td></tr>
+      <tr><td><label for="temperature">ホット/アイス</label></td><td><input type="text" name="temperature" id="temperature" value="<%= data.temperature %>"></td></tr>
+      <tr><td><label for="size">基準サイズ</label></td><td><input type="text" name="size" id="size" value="<%= data.size %>"></td></tr>
+      <tr><td><label for="price">価格</label></td><td><input type="number" name="price" id="price" value="<%= data.price %>" required></td></tr>
+      <tr><td><label for="description">説明</label></td><td><input type="text" name="description" id="description" value="<%= data.description %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
   </form>
-  <a href="/starbucks/<%= number %>">変更せずに戻る</a>
+  <a href="/starbucks/<%= id %>">変更せずに戻る</a>
+  <a href="/starbucks">商品一覧に戻る</a>
 </body>
 </html>

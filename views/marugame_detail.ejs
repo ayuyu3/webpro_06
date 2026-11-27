@@ -15,10 +15,8 @@
     <tr><td>価格</td><td><%= data.price %>円</td></tr>
     <tr><td>説明</td><td><%= data.description %></td></tr>
   </table>
-  <p><a href="/marugame/edit/<%= number %>">この商品を変更する</a></p>
-  <form action="/marugame/delete/<%= number %>" onsubmit="return confirm('この商品を削除しますか？');">
-    <input type="submit" value="この商品を削除する">
-  </form>
+  <a href="/marugame/edit/<%= id %>">編集</a>
+  <a href="/marugame/delete/<%= id %>" onclick="return confirm('この商品を削除しますか？');">削除</a>
   <a href="/marugame">商品一覧に戻る</a>
 </body>
 </html>

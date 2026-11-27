@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>丸亀製麺の商品の新規登録</title>
+</head>
+<body>
+    <h2>丸亀製麺の商品の新規登録</h2>
+    <form action="/marugame" method="POST">
+        <table>
+            <tr><td><label for="name">商品名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+            <tr><td><label for="category">分類</label></td><td><input type="text" name="category" id="category" required></td></tr>
+            <tr><td><label for="size">サイズ</label></td><td><input type="text" name="size" id="size"></td></tr>
+            <tr><td><label for="price">価格</label></td><td><input type="number" name="price" id="price" required></td></tr>
+            <tr><td><label for="description">説明</label></td><td><input type="text" name="description" id="description"></td></tr>
+        </table>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/marugame">商品一覧に戻る</a>
+</body>
+</html>

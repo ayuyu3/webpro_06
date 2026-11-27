@@ -116,57 +116,68 @@ let marugame = [
   { id:7, name:"鮭おむすび", category:"おむすび", size:"", price:160, description:"焼き鮭を包んだおむすび" },
 ];
 
+// 一覧
 app.get("/marugame", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('marugame', {data: marugame} );
 });
 
+// Create（新規登録フォーム）
+app.get("/marugame/create", (req, res) => {
+  res.redirect('/public/marugame_new.html');
+});
+
+// Read
 app.get("/marugame/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = marugame[ number ];
-  res.render('marugame_detail', {data: detail, number: number} );
+  res.render('marugame_detail', {id: number, data: detail} );
 });
 
-// 変更フォームを表示する
+// Delete
+app.get("/marugame/delete/:number", (req, res) => {
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  marugame.splice( req.params.number, 1 );
+  res.redirect('/marugame' );
+});
+
+// Create（新規登録処理）
+app.post("/marugame", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に追加してもIDが重複しないよう，最後のデータのIDに1を足す
+  let id = 1;
+  if( marugame.length > 0 ) id = Number( marugame[ marugame.length - 1 ].id ) + 1;
+  const name = req.body.name;
+  const category = req.body.category;
+  const size = req.body.size;
+  const price = req.body.price;
+  const description = req.body.description;
+  marugame.push( { id: id, name: name, category: category, size: size, price: price, description: description } );
+  console.log( marugame );
+  res.redirect('/marugame' );
+});
+
+// Edit
 app.get("/marugame/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = marugame[ number ];
-  res.render('marugame_edit', {data: detail, number: number} );
+  res.render('marugame_edit', {id: number, data: detail} );
 });
 
-// 変更フォームの内容でデータを書き換える
-app.get("/marugame/update/:number", (req, res) => {
+// Update
+app.post("/marugame/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  marugame[ number ].id = req.query.id;
-  marugame[ number ].name = req.query.name;
-  marugame[ number ].category = req.query.category;
-  marugame[ number ].size = req.query.size;
-  marugame[ number ].price = req.query.price;
-  marugame[ number ].description = req.query.description;
-  res.redirect('/marugame/' + number );
-});
-
-// データを削除する
-app.get("/marugame/delete/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  marugame.splice( number, 1 );
-  res.redirect('/marugame');
-});
-
-app.get("/marugame_add", (req, res) => {
-  let id = req.query.id;
-  let name = req.query.name;
-  let category = req.query.category;
-  let size = req.query.size;
-  let price = req.query.price;
-  let description = req.query.description;
-  let newdata = { id: id, name: name, category: category, size: size, price: price, description: description };
-  marugame.push( newdata );
-  res.redirect('/public/marugame_add.html');
+  marugame[req.params.number].name = req.body.name;
+  marugame[req.params.number].category = req.body.category;
+  marugame[req.params.number].size = req.body.size;
+  marugame[req.params.number].price = req.body.price;
+  marugame[req.params.number].description = req.body.description;
+  console.log( marugame );
+  res.redirect('/marugame/' + req.params.number );
 });
 
 // ---- スタバ商品管理メニュー ----
@@ -180,59 +191,70 @@ let starbucks = [
   { id:7, name:"ハム＆マリボーチーズ 石窯フィローネ", category:"フード", temperature:"", size:"", price:500, description:"ハムとチーズをはさんだサンドイッチ" },
 ];
 
+// 一覧
 app.get("/starbucks", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('starbucks', {data: starbucks} );
 });
 
+// Create（新規登録フォーム）
+app.get("/starbucks/create", (req, res) => {
+  res.redirect('/public/starbucks_new.html');
+});
+
+// Read
 app.get("/starbucks/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = starbucks[ number ];
-  res.render('starbucks_detail', {data: detail, number: number} );
+  res.render('starbucks_detail', {id: number, data: detail} );
 });
 
-// 変更フォームを表示する
+// Delete
+app.get("/starbucks/delete/:number", (req, res) => {
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  starbucks.splice( req.params.number, 1 );
+  res.redirect('/starbucks' );
+});
+
+// Create（新規登録処理）
+app.post("/starbucks", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に追加してもIDが重複しないよう，最後のデータのIDに1を足す
+  let id = 1;
+  if( starbucks.length > 0 ) id = Number( starbucks[ starbucks.length - 1 ].id ) + 1;
+  const name = req.body.name;
+  const category = req.body.category;
+  const temperature = req.body.temperature;
+  const size = req.body.size;
+  const price = req.body.price;
+  const description = req.body.description;
+  starbucks.push( { id: id, name: name, category: category, temperature: temperature, size: size, price: price, description: description } );
+  console.log( starbucks );
+  res.redirect('/starbucks' );
+});
+
+// Edit
 app.get("/starbucks/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = starbucks[ number ];
-  res.render('starbucks_edit', {data: detail, number: number} );
+  res.render('starbucks_edit', {id: number, data: detail} );
 });
 
-// 変更フォームの内容でデータを書き換える
-app.get("/starbucks/update/:number", (req, res) => {
+// Update
+app.post("/starbucks/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  starbucks[ number ].id = req.query.id;
-  starbucks[ number ].name = req.query.name;
-  starbucks[ number ].category = req.query.category;
-  starbucks[ number ].temperature = req.query.temperature;
-  starbucks[ number ].size = req.query.size;
-  starbucks[ number ].price = req.query.price;
-  starbucks[ number ].description = req.query.description;
-  res.redirect('/starbucks/' + number );
-});
-
-// データを削除する
-app.get("/starbucks/delete/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  starbucks.splice( number, 1 );
-  res.redirect('/starbucks');
-});
-
-app.get("/starbucks_add", (req, res) => {
-  let id = req.query.id;
-  let name = req.query.name;
-  let category = req.query.category;
-  let temperature = req.query.temperature;
-  let size = req.query.size;
-  let price = req.query.price;
-  let description = req.query.description;
-  let newdata = { id: id, name: name, category: category, temperature: temperature, size: size, price: price, description: description };
-  starbucks.push( newdata );
-  res.redirect('/public/starbucks_add.html');
+  starbucks[req.params.number].name = req.body.name;
+  starbucks[req.params.number].category = req.body.category;
+  starbucks[req.params.number].temperature = req.body.temperature;
+  starbucks[req.params.number].size = req.body.size;
+  starbucks[req.params.number].price = req.body.price;
+  starbucks[req.params.number].description = req.body.description;
+  console.log( starbucks );
+  res.redirect('/starbucks/' + req.params.number );
 });
 
 // ---- サーティーワン商品管理メニュー ----
@@ -246,57 +268,68 @@ let thirtyone = [
   { id:7, name:"バニラ", type:"レギュラー", taste:"バニラ", price:390, description:"シンプルなバニラアイス" },
 ];
 
+// 一覧
 app.get("/thirtyone", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('thirtyone', {data: thirtyone} );
 });
 
+// Create（新規登録フォーム）
+app.get("/thirtyone/create", (req, res) => {
+  res.redirect('/public/thirtyone_new.html');
+});
+
+// Read
 app.get("/thirtyone/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = thirtyone[ number ];
-  res.render('thirtyone_detail', {data: detail, number: number} );
+  res.render('thirtyone_detail', {id: number, data: detail} );
 });
 
-// 変更フォームを表示する
+// Delete
+app.get("/thirtyone/delete/:number", (req, res) => {
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  thirtyone.splice( req.params.number, 1 );
+  res.redirect('/thirtyone' );
+});
+
+// Create（新規登録処理）
+app.post("/thirtyone", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に追加してもIDが重複しないよう，最後のデータのIDに1を足す
+  let id = 1;
+  if( thirtyone.length > 0 ) id = Number( thirtyone[ thirtyone.length - 1 ].id ) + 1;
+  const name = req.body.name;
+  const type = req.body.type;
+  const taste = req.body.taste;
+  const price = req.body.price;
+  const description = req.body.description;
+  thirtyone.push( { id: id, name: name, type: type, taste: taste, price: price, description: description } );
+  console.log( thirtyone );
+  res.redirect('/thirtyone' );
+});
+
+// Edit
 app.get("/thirtyone/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = thirtyone[ number ];
-  res.render('thirtyone_edit', {data: detail, number: number} );
+  res.render('thirtyone_edit', {id: number, data: detail} );
 });
 
-// 変更フォームの内容でデータを書き換える
-app.get("/thirtyone/update/:number", (req, res) => {
+// Update
+app.post("/thirtyone/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  thirtyone[ number ].id = req.query.id;
-  thirtyone[ number ].name = req.query.name;
-  thirtyone[ number ].type = req.query.type;
-  thirtyone[ number ].taste = req.query.taste;
-  thirtyone[ number ].price = req.query.price;
-  thirtyone[ number ].description = req.query.description;
-  res.redirect('/thirtyone/' + number );
-});
-
-// データを削除する
-app.get("/thirtyone/delete/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  thirtyone.splice( number, 1 );
-  res.redirect('/thirtyone');
-});
-
-app.get("/thirtyone_add", (req, res) => {
-  let id = req.query.id;
-  let name = req.query.name;
-  let type = req.query.type;
-  let taste = req.query.taste;
-  let price = req.query.price;
-  let description = req.query.description;
-  let newdata = { id: id, name: name, type: type, taste: taste, price: price, description: description };
-  thirtyone.push( newdata );
-  res.redirect('/public/thirtyone_add.html');
+  thirtyone[req.params.number].name = req.body.name;
+  thirtyone[req.params.number].type = req.body.type;
+  thirtyone[req.params.number].taste = req.body.taste;
+  thirtyone[req.params.number].price = req.body.price;
+  thirtyone[req.params.number].description = req.body.description;
+  console.log( thirtyone );
+  res.redirect('/thirtyone/' + req.params.number );
 });
 
 app.get("/hello1", (req, res) => {

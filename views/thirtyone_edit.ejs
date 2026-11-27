@@ -2,31 +2,23 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %>を変更する</title>
+  <title><%= data.name %></title>
 </head>
 <body>
-  <h2><%= data.name %>を変更する</h2>
-  <form action="/thirtyone/update/<%= number %>">
-    <label for="id">ID</label>
-    <input type="number" name="id" id="id" value="<%= data.id %>" required>
-
-    <label for="name">フレーバー名</label>
-    <input type="text" name="name" id="name" value="<%= data.name %>" required>
-
-    <label for="type">種類</label>
-    <input type="text" name="type" id="type" value="<%= data.type %>" required>
-
-    <label for="taste">主な味</label>
-    <input type="text" name="taste" id="taste" value="<%= data.taste %>">
-
-    <label for="price">価格</label>
-    <input type="number" name="price" id="price" value="<%= data.price %>" required>
-
-    <label for="description">説明</label>
-    <input type="text" name="description" id="description" value="<%= data.description %>">
-
-    <input type="submit" value="変更する">
+  <h2><%= data.name %>の編集</h2>
+  <form action="/thirtyone/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td><label for="name">フレーバー名</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td><label for="type">種類</label></td><td><input type="text" name="type" id="type" value="<%= data.type %>" required></td></tr>
+      <tr><td><label for="taste">主な味</label></td><td><input type="text" name="taste" id="taste" value="<%= data.taste %>"></td></tr>
+      <tr><td><label for="price">価格</label></td><td><input type="number" name="price" id="price" value="<%= data.price %>" required></td></tr>
+      <tr><td><label for="description">説明</label></td><td><input type="text" name="description" id="description" value="<%= data.description %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
   </form>
-  <a href="/thirtyone/<%= number %>">変更せずに戻る</a>
+  <a href="/thirtyone/<%= id %>">変更せずに戻る</a>
+  <a href="/thirtyone">フレーバー一覧に戻る</a>
 </body>
 </html>

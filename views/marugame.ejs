@@ -6,7 +6,6 @@
 </head>
 <body>
   <h2>丸亀製麺の商品一覧</h2>
-  <p><a href="/public/marugame_add.html">商品を追加する</a></p>
   <table>
     <tr><th>ID</th><th>商品名</th><th>分類</th><th>価格</th></tr>
       <% let number = 0 %>
@@ -18,5 +17,6 @@
         <% number += 1 %>
       <% } %>
   </table>
+  <a href="/marugame/create">追加</a>
 </body>
 </html>

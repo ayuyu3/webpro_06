@@ -6,7 +6,6 @@
 </head>
 <body>
   <h2>スタバの商品一覧</h2>
-  <p><a href="/public/starbucks_add.html">商品を追加する</a></p>
   <table>
     <tr><th>ID</th><th>商品名</th><th>分類</th><th>基準サイズ</th><th>価格</th></tr>
       <% let number = 0 %>
@@ -19,5 +18,6 @@
         <% number += 1 %>
       <% } %>
   </table>
+  <a href="/starbucks/create">追加</a>
 </body>
 </html>
