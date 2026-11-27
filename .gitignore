@@ -241,3 +241,4 @@ $RECYCLE.BIN/
 *.log
 *.dvi
 *.synctex.gz
+out/
