@@ -19,7 +19,7 @@
   - [x] データ構造 :writing_hand:
   - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [ ] 管理者向けドキュメントの構成
-  - [ ] インストールから起動までの手順確認 :computer:
+  - [x] インストールから起動までの手順確認 :computer:
   - [x] インストール方法 :writing_hand:
   - [x] 起動方法 :writing_hand:
   - [x] 起動できない場合 :writing_hand:
